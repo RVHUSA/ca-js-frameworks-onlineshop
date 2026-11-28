@@ -54,11 +54,11 @@ export default function CartPage() {
 
       {/* Items on the left, order summary on the right on large screens */}
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
-        <ul className="space-y-4">
+        <ul className="space-y-4 min-w-0">
           {items.map((item) => (
             <li key={item.id} className="flex gap-4 rounded-2xl bg-card p-4">
               {/* Product image, skipped if the product has none */}
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface">
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface sm:h-24 sm:w-24">
                 {item.imageUrl && (
                   <Image
                     src={item.imageUrl}
@@ -70,20 +70,26 @@ export default function CartPage() {
                 )}
               </div>
 
-              <div className="flex flex-1 flex-col justify-between gap-3">
-                <div>
-                  <Link
-                    href={`/product/${item.id}`}
-                    className="font-heading font-semibold hover:underline"
-                  >
-                    {item.title}
-                  </Link>
-                  <p className="text-sm text-muted">
-                    {formatPrice(item.price)} each
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <Link
+                      href={`/product/${item.id}`}
+                      className="break-words font-heading font-semibold hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                    <p className="text-sm text-muted">
+                      {formatPrice(item.price)} each
+                    </p>
+                  </div>
+
+                  <p className="shrink-0 font-semibold">
+                    {formatPrice(item.price * item.quantity)}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   {/* Change the quantity (with + or -) and removes the item if it drops below 1 */}
                   <div className="inline-flex items-center rounded-full bg-surface">
                     <button
@@ -120,10 +126,6 @@ export default function CartPage() {
                   </button>
                 </div>
               </div>
-
-              <p className="font-semibold">
-                {formatPrice(item.price * item.quantity)}
-              </p>
             </li>
           ))}
         </ul>
