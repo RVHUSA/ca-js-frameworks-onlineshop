@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Product } from "../types";
-import { formatPrice, searchProducts } from "../utils";
+import { searchProducts } from "../utils";
 
 interface SearchBarProps {
   products: Product[];

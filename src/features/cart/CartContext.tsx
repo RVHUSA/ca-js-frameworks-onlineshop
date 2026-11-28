@@ -24,6 +24,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [loaded, setLoaded] = useState(false);
 
   // Load a saved cart from the browser when the app starts
+  // localStorage only exists in the browser, so it has to be read in an effect.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -33,6 +35,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     setLoaded(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Save the cart every time it changes
   useEffect(() => {
